@@ -496,6 +496,8 @@ def preprocess_pre_trial_with_calibrated_data(epoch_pre, preprocessing_info, tri
     epoch_pre.set_eeg_reference('average', projection=False, verbose=False)
     duration = (time.perf_counter() - start_time) * 1e3
     performance_times['3. Apply average refs and ica refs and ica'] = duration
+    #The following line was missing in the pre-stimulus processing, which caused the trial rejection filters to be applied to non-average referenced and non-ica-suppressed data.
+    #epoch_pre_data = epoch_pre.get_data(copy=True)
 
     # Global MAD Check
     start_time = time.perf_counter()
